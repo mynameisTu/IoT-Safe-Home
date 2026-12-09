@@ -1,0 +1,30 @@
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY backend/package.json backend/package.json
+COPY frontend/package.json frontend/package.json
+COPY simulator/package.json simulator/package.json
+COPY packages/protocol/package.json packages/protocol/package.json
+RUN npm ci
+COPY backend backend
+COPY frontend frontend
+COPY simulator simulator
+COPY packages packages
+RUN npm run build
+RUN npm prune --omit=dev
+
+FROM node:22-alpine AS runtime
+ENV NODE_ENV=production \
+    BACKEND_HOST=0.0.0.0 \
+    PORT=3001 \
+    PERSISTENCE_OUTBOX_PATH=/app/.data/persistence-outbox.jsonl
+WORKDIR /app
+COPY --from=build /app/node_modules node_modules
+COPY --from=build /app/backend/package.json backend/package.json
+COPY --from=build /app/backend/dist backend/dist
+COPY --from=build /app/packages/protocol/package.json packages/protocol/package.json
+COPY --from=build /app/packages/protocol/dist packages/protocol/dist
+RUN mkdir -p /app/.data && chown -R node:node /app
+USER node
+EXPOSE 3001
+CMD ["node", "backend/dist/server.js"]

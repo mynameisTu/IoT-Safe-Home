@@ -1,0 +1,19 @@
+{
+  "name": "iot-safe-home",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Educational IoT safe-home monitoring system",
+  "workspaces": ["packages/*", "backend", "frontend", "simulator"],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=@iot-safe-home/backend",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test:mqtt-security": "npm run build --workspace=@iot-safe-home/backend --workspace=@iot-safe-home/simulator && node infra/mosquitto/security.integration.mjs",
+    "test:firmware-logic": "sh firmware/test/run-native-tests.sh"
+  }
+}

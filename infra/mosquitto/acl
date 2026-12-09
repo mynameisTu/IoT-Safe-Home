@@ -1,0 +1,6 @@
+user backend_ingest
+topic read iot-safe-home/sensors/+/data
+topic read iot-safe-home/devices/+/status
+
+pattern write iot-safe-home/sensors/%u/data
+pattern write iot-safe-home/devices/%u/status

@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Build outputs
+dist/
+build/
+*.bin
+*.elf
+*.map
+.pio/
+coverage/
+firmware/include/secrets.h
+firmware/include/broker_ca.h
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.tsbuildinfo
+
+# Docker local data
+mosquitto/data/
+mosquitto/log/
+.data/
+.secrets/
+infra/mosquitto/*.key
+infra/mosquitto/*.pem
+infra/mosquitto/*.crt
+infra/mosquitto/*.passwords
+prod-ca-2021.crt

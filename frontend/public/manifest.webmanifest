@@ -1,0 +1,17 @@
+{
+  "name": "IoT Safe Home",
+  "short_name": "Safe Home",
+  "description": "Experimental home sensor monitoring dashboard.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#101916",
+  "icons": [
+    {
+      "src": "/home.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

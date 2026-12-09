@@ -1,0 +1,22 @@
+{
+  "name": "@iot-safe-home/simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "dev": "tsx src/cli.ts",
+    "test": "tsx --test src/*.test.ts",
+    "test:integration": "tsx --test src/integration.e2e.ts"
+  },
+  "dependencies": {
+    "@iot-safe-home/protocol": "0.1.0",
+    "mqtt": "^5.10.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}
